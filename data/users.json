@@ -1,0 +1,27 @@
+[
+  {
+    "id": "admin-1",
+    "name": "Super Admin",
+    "email": "admin@acxiom.com",
+    "password": "98db062e1b6c9c024257a6e28ae6c5f1fd59dee8fcc702ee73065527fbbf2a91",
+    "role": "admin",
+    "createdAt": "2024-01-01T12:00:00.000Z"
+  },
+  {
+    "id": "vendor-1",
+    "name": "Sharma Events",
+    "email": "vendor@acxiom.com",
+    "password": "f1bcc3bf3bb120d495537e83976ee8501c165c24a155dcb8205de7bb5d070dae",
+    "role": "vendor",
+    "status": "verified",
+    "createdAt": "2024-01-02T10:00:00.000Z"
+  },
+  {
+    "id": "user-1",
+    "name": "Priya Sharma",
+    "email": "user@acxiom.com",
+    "password": "989307c89021833aaef86f8b623b2818bc68f87543d7ceea2006b40dde943a07",
+    "role": "user",
+    "createdAt": "2024-01-03T14:30:00.000Z"
+  }
+]

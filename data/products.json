@@ -1,0 +1,134 @@
+[
+  {
+    "id": "prod-1",
+    "vendorId": "vendor-1",
+    "name": "Parle-G Gold Biscuit Pack",
+    "description": "Parle-G Gold premium glucose biscuits, family pack of 1kg. Crunchy and delicious, perfect with chai.",
+    "price": 85,
+    "quantity": 200,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-10T08:00:00.000Z"
+  },
+  {
+    "id": "prod-2",
+    "vendorId": "vendor-1",
+    "name": "Fresh Gulab Jamun Box (12 pcs)",
+    "description": "Soft and juicy gulab jamun soaked in sugar syrup. Freshly made, ideal for events and celebrations.",
+    "price": 250,
+    "quantity": 50,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "prod-3",
+    "vendorId": "vendor-1",
+    "name": "Britannia Good Day Butter Cookies",
+    "description": "Britannia Good Day butter cookies, 250g pack. Rich buttery taste loved by all ages.",
+    "price": 45,
+    "quantity": 300,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-12T10:00:00.000Z"
+  },
+  {
+    "id": "prod-4",
+    "vendorId": "vendor-1",
+    "name": "Vanilla Sponge Cake (1 kg)",
+    "description": "Fresh baked vanilla sponge cake, 1 kg. Soft, fluffy and perfect for birthday celebrations.",
+    "price": 450,
+    "quantity": 30,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-14T11:00:00.000Z"
+  },
+  {
+    "id": "prod-5",
+    "vendorId": "vendor-1",
+    "name": "Samosa Party Platter (50 pcs)",
+    "description": "Crispy aloo samosas with mint chutney, pack of 50. Perfect for event catering and parties.",
+    "price": 500,
+    "quantity": 40,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-15T12:00:00.000Z"
+  },
+  {
+    "id": "prod-6",
+    "vendorId": "vendor-1",
+    "name": "Kaju Katli Gift Box (500g)",
+    "description": "Premium quality kaju katli in a decorative gift box. Made with pure cashews and silver vark.",
+    "price": 550,
+    "quantity": 59,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-16T08:30:00.000Z"
+  },
+  {
+    "id": "prod-7",
+    "vendorId": "vendor-1",
+    "name": "Masala Chai Kit (100 cups)",
+    "description": "Complete masala chai kit with Assam tea, cardamom, ginger powder and sugar sachets for 100 cups.",
+    "price": 350,
+    "quantity": 80,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-18T09:00:00.000Z"
+  },
+  {
+    "id": "prod-8",
+    "vendorId": "vendor-1",
+    "name": "Pani Puri Counter Setup",
+    "description": "Full pani puri live counter for events. Includes puris, flavoured pani, fillings and serving for 100 guests.",
+    "price": 3500,
+    "quantity": 10,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-20T10:00:00.000Z"
+  },
+  {
+    "id": "prod-9",
+    "vendorId": "vendor-1",
+    "name": "Marigold Flower Decoration Bundle",
+    "description": "Fresh orange and yellow marigold garlands, 50 meters. Perfect for mandap, stage and entrance decoration.",
+    "price": 1200,
+    "quantity": 25,
+    "category": "Decoration",
+    "status": "active",
+    "createdAt": "2026-01-22T07:00:00.000Z"
+  },
+  {
+    "id": "prod-10",
+    "vendorId": "vendor-1",
+    "name": "LED Diya Light String (20ft)",
+    "description": "Decorative LED diya string lights, 20 feet. Warm golden glow, battery operated, ideal for indoor and outdoor events.",
+    "price": 299,
+    "quantity": 100,
+    "category": "Lighting",
+    "status": "active",
+    "createdAt": "2026-01-24T11:00:00.000Z"
+  },
+  {
+    "id": "prod-11",
+    "vendorId": "vendor-1",
+    "name": "Rose Petal Basket (5 kg)",
+    "description": "Fresh red and white rose petals, 5 kg pack. For aisle decoration, haldi ceremony and welcome paths.",
+    "price": 800,
+    "quantity": 35,
+    "category": "Florist",
+    "status": "active",
+    "createdAt": "2026-01-25T08:00:00.000Z"
+  },
+  {
+    "id": "prod-12",
+    "vendorId": "vendor-1",
+    "name": "Chocolate Truffle Cake (2 kg)",
+    "description": "Rich Belgian chocolate truffle cake, 2 kg. Layered with dark ganache, perfect for grand celebrations.",
+    "price": 900,
+    "quantity": 20,
+    "category": "Catering",
+    "status": "active",
+    "createdAt": "2026-01-26T09:30:00.000Z"
+  }
+]
