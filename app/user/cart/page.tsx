@@ -16,7 +16,13 @@ export default function CartPage() {
     const router = useRouter();
 
     useEffect(() => {
-        setCart(JSON.parse(localStorage.getItem('cart') || '[]'));
+        const raw: CartItem[] = JSON.parse(localStorage.getItem('cart') || '[]');
+        // Filter out corrupted/stale items that have no name or invalid price
+        const valid = raw.filter(item => item.name && typeof item.price === 'number' && !isNaN(item.price) && item.price > 0);
+        if (valid.length !== raw.length) {
+            localStorage.setItem('cart', JSON.stringify(valid));
+        }
+        setCart(valid);
     }, []);
 
     const persist = (updated: CartItem[]) => {
@@ -69,8 +75,8 @@ export default function CartPage() {
                     </div>
 
                     {/* Table Rows */}
-                    {cart.map(item => (
-                        <div key={item.productId} className="grid grid-cols-6 gap-3 mb-3 items-center">
+                    {cart.map((item, index) => (
+                        <div key={`${item.productId}-${index}`} className="grid grid-cols-6 gap-3 mb-3 items-center">
                             <div className="px-4 py-3 bg-white text-gray-800 rounded-md text-sm font-semibold text-center border border-gray-200">
                                 {item.image ? (
                                     <img src={item.image} alt={item.name} className="w-12 h-12 rounded object-cover mx-auto" />

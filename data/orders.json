@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "96lluro",
+    "userId": "user-1",
+    "vendorId": "various",
+    "items": [
+      {
+        "productId": "prod-1",
+        "productName": "Parle-G Gold Biscuit Pack",
+        "price": 85,
+        "quantity": 1
+      },
+      {
+        "productId": "prod-2",
+        "productName": "Fresh Gulab Jamun Box (12 pcs)",
+        "price": 250,
+        "quantity": 3
+      },
+      {
+        "productId": "prod-3",
+        "productName": "Britannia Good Day Butter Cookies",
+        "price": 45,
+        "quantity": 1
+      }
+    ],
+    "total": 880,
+    "status": "ready_for_shipping",
+    "userEmail": "user@acxiom.com",
+    "userName": "Priya Sharma",
+    "customerPhone": "6290529857",
+    "paymentMethod": "Cash",
+    "address": "Bamangacchi Post Office Road",
+    "state": "Please Select",
+    "city": "Kolkata",
+    "pinCode": "743248",
+    "createdAt": "2026-02-11T13:56:21.712Z"
+  },
+  {
+    "id": "5u22zbt",
+    "userId": "user-1",
+    "vendorId": "various",
+    "items": [
+      {
+        "productId": "prod-1",
+        "productName": "Parle-G Gold Biscuit Pack",
+        "price": 85,
+        "quantity": 1
+      }
+    ],
+    "total": 85,
+    "status": "out_for_delivery",
+    "userEmail": "user@acxiom.com",
+    "userName": "Priya Sharma",
+    "customerPhone": "6290529857",
+    "paymentMethod": "Cash",
+    "address": "Bamangacchi Post Office Road",
+    "state": "Please Select",
+    "city": "Kolkata",
+    "pinCode": "743248",
+    "createdAt": "2026-02-11T13:56:40.172Z"
+  }
+]

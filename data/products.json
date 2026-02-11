@@ -5,7 +5,7 @@
     "name": "Parle-G Gold Biscuit Pack",
     "description": "Parle-G Gold premium glucose biscuits, family pack of 1kg. Crunchy and delicious, perfect with chai.",
     "price": 85,
-    "quantity": 200,
+    "quantity": 198,
     "category": "Catering",
     "status": "active",
     "createdAt": "2026-01-10T08:00:00.000Z"
@@ -16,7 +16,7 @@
     "name": "Fresh Gulab Jamun Box (12 pcs)",
     "description": "Soft and juicy gulab jamun soaked in sugar syrup. Freshly made, ideal for events and celebrations.",
     "price": 250,
-    "quantity": 50,
+    "quantity": 47,
     "category": "Catering",
     "status": "active",
     "createdAt": "2026-01-10T09:00:00.000Z"
@@ -27,7 +27,7 @@
     "name": "Britannia Good Day Butter Cookies",
     "description": "Britannia Good Day butter cookies, 250g pack. Rich buttery taste loved by all ages.",
     "price": 45,
-    "quantity": 300,
+    "quantity": 299,
     "category": "Catering",
     "status": "active",
     "createdAt": "2026-01-12T10:00:00.000Z"

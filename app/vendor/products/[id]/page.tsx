@@ -1,64 +1,61 @@
-import { Sidebar } from '@/components/sidebar';
-import { Card, CardContent, CardHeader, Button } from '@/components/ui-kit';
 import { getProducts } from '@/lib/db';
 import { getSession } from '@/lib/auth';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { Package } from 'lucide-react';
 
 export default async function VendorProductDetail({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const session = await getSession();
-    if (!session || session.role !== 'vendor') return notFound();
+    if (!session || session.role !== 'vendor') return redirect('/login');
 
     const products = await getProducts();
     const product = products.find((p: any) => p.id === id && p.vendorId === session.id);
     if (!product) return notFound();
 
     return (
-        <div className="flex h-screen bg-gray-50 overflow-hidden">
-            <Sidebar role="vendor" />
-            <div className="flex-1 overflow-y-auto p-8">
-                <div className="flex items-center space-x-3 mb-8">
-                    <div className="p-3 bg-blue-100 text-blue-700 rounded-2xl"><Package className="h-6 w-6" /></div>
-                    <div>
-                        <h1 className="text-2xl font-bold text-gray-900">{product.name}</h1>
-                        <p className="text-gray-500">View product details. Use edit to update or list status.</p>
-                    </div>
-                </div>
+        <div className="min-h-screen bg-gray-300">
+            {/* Top Bar */}
+            <div className="flex items-center justify-between px-8 py-4">
+                <Link href="/vendor/dashboard" className="px-6 py-2 bg-white border-2 border-green-500 rounded-md text-sm font-semibold text-gray-700 hover:bg-green-50 transition-colors">Home</Link>
+                <span className="px-6 py-2 bg-blue-600 text-white rounded-md text-sm font-semibold border-2 border-green-500">Item Details</span>
+                <form action="/api/auth/logout" method="POST"><button type="submit" className="px-6 py-2 bg-white border-2 border-green-500 rounded-md text-sm font-semibold text-gray-700 hover:bg-red-50 hover:border-red-400 transition-colors">LogOut</button></form>
+            </div>
 
-                <Card className="border-none ring-1 ring-gray-200 max-w-3xl">
-                    <CardHeader className="flex items-center justify-between">
-                        <div>
-                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Category</p>
-                            <p className="font-semibold text-gray-900">{product.category}</p>
-                        </div>
-                        <span className={`px-2 py-1 rounded-full text-xs font-bold capitalize ${product.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-700'}`}>
+            {/* Product Card */}
+            <div className="px-8">
+                <div className="bg-white rounded-md border-2 border-green-500 p-6 max-w-3xl mx-auto">
+                    <div className="flex items-center justify-between mb-4">
+                        <h1 className="text-xl font-bold text-gray-900">{product.name}</h1>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold capitalize ${product.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-700'}`}>
                             {product.status}
                         </span>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p className="text-xs font-bold text-gray-500 uppercase">Category</p>
+                            <p className="font-semibold text-gray-900">{product.category}</p>
+                        </div>
+                        <div>
+                            <p className="text-xs font-bold text-gray-500 uppercase">Price</p>
+                            <p className="text-xl font-black text-gray-900">₹{product.price}</p>
+                        </div>
+                        <div>
+                            <p className="text-xs font-bold text-gray-500 uppercase">Stock</p>
+                            <p className="text-xl font-black text-gray-900">{product.quantity}</p>
+                        </div>
+                    </div>
+
+                    <div className="mb-6">
+                        <p className="text-xs font-bold text-gray-500 uppercase mb-1">Description</p>
                         <p className="text-gray-700 leading-relaxed">{product.description}</p>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <p className="text-xs font-bold text-gray-400 uppercase">Price</p>
-                                <p className="text-xl font-black text-gray-900">₹{product.price}</p>
-                            </div>
-                            <div>
-                                <p className="text-xs font-bold text-gray-400 uppercase">Stock</p>
-                                <p className="text-xl font-black text-gray-900">{product.quantity}</p>
-                            </div>
-                        </div>
-                        <div className="flex space-x-3">
-                            <Link href={`/vendor/products/${product.id}/edit`}>
-                                <Button>Edit</Button>
-                            </Link>
-                            <Link href="/vendor/products">
-                                <Button variant="outline">Back to list</Button>
-                            </Link>
-                        </div>
-                    </CardContent>
-                </Card>
+                    </div>
+
+                    <div className="flex space-x-3">
+                        <Link href={`/vendor/products/${product.id}/edit`} className="px-6 py-2 bg-blue-600 text-white rounded-md text-sm font-semibold hover:bg-blue-700 transition-colors border-2 border-green-500">Edit</Link>
+                        <Link href="/vendor/products" className="px-6 py-2 bg-white border-2 border-green-500 rounded-md text-sm font-semibold text-gray-700 hover:bg-green-50 transition-colors">Back to list</Link>
+                    </div>
+                </div>
             </div>
         </div>
     );

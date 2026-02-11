@@ -42,6 +42,12 @@ export default function VendorDashboard() {
                         Transaction
                     </button>
                     <button
+                        onClick={() => router.push('/vendor/requests')}
+                        className="px-8 py-3 bg-gray-300 rounded-md text-sm font-semibold text-gray-800 hover:bg-gray-400 transition-colors shadow-sm"
+                    >
+                        Request Item
+                    </button>
+                    <button
                         onClick={handleLogout}
                         className="px-8 py-3 bg-gray-300 rounded-md text-sm font-semibold text-gray-800 hover:bg-red-200 transition-colors shadow-sm"
                     >

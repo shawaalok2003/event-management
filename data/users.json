@@ -23,5 +23,14 @@
     "password": "989307c89021833aaef86f8b623b2818bc68f87543d7ceea2006b40dde943a07",
     "role": "user",
     "createdAt": "2024-01-03T14:30:00.000Z"
+  },
+  {
+    "id": "w9jvyrg",
+    "email": "aalokshaw2003@gmail.com",
+    "name": "aalok",
+    "password": "5d67c14f62bf4288745e83c41329d9ce2d5772d7e95b857dd7bceec6d083b5c0",
+    "role": "vendor",
+    "category": "Lighting",
+    "createdAt": "2026-02-11T14:07:13.263Z"
   }
 ]

@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Acxiom — Event Management System
 
-## Getting Started
+A web-based event management platform built with Next.js. It has three user roles — Admin, Vendor, and User — each with their own dashboard and set of features.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What it does
+
+- **Users** can browse vendor items (catering, decoration, flowers, lighting), add them to cart, place orders with address and payment details, track order status, manage a guest list, and raise product requests.
+- **Vendors** can list their items, manage stock, view and update orders (pending → received → ready → out for delivery → completed), and respond to product requests.
+- **Admin** has full control — can approve/block vendors, view all orders and users, manage membership plans (6 month / 1 year / 2 year), and handle the maintenance module (memberships).
+
+---
+
+## Tech Stack
+
+| What | Used |
+|------|------|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Auth | JWT (jose library), cookie-based sessions |
+| Data Storage | JSON files (`data/` folder) |
+| Password Hashing | HMAC-SHA256 |
+
+No database — everything is stored in JSON files under `data/`. This keeps it simple for a college project.
+
+---
+
+## Project Structure
+
+```
+app/
+  login/           — login page
+  signup/           — user/vendor signup
+  admin-signup/     — admin signup (needs admin key)
+  admin/            — admin dashboard, orders, products, users, vendors, requests, maintenance
+  vendor/           — vendor dashboard, products (CRUD), orders
+  user/             — user dashboard, cart, checkout, orders, guests, vendors list
+  api/              — all API routes (auth, products, orders, requests, etc.)
+components/
+  admin-layout.tsx  — shared layout for admin pages
+lib/
+  auth.ts           — JWT session handling (sign, verify, getSession)
+  db.ts             — read/write JSON files
+  types.ts          — TypeScript interfaces
+  utils.ts          — password hashing
+data/
+  users.json        — all user accounts
+  products.json     — vendor items
+  orders.json       — placed orders
+  requests.json     — product requests from users
+  memberships.json  — membership records
+  guests.json       — guest list entries
+middleware.ts       — route protection (redirects unauthenticated users)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# install dependencies
+npm install
 
-## Learn More
+# start dev server
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open `http://localhost:3000` in browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demo Logins
 
-## Deploy on Vercel
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@acxiom.com | admin123 |
+| Vendor | vendor@acxiom.com | vendor123 |
+| User | user@acxiom.com | user123 |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Admin signup requires the key: `ACXIOM-ADMIN-2024`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Pages & Features
+
+### User Side
+- **Dashboard** — welcome page with quick links
+- **Vendors** — browse vendors by category, view their items
+- **Cart** — add items, adjust quantity, proceed to checkout
+- **Checkout** — enter address (state, city, pin), phone, payment method (Cash/UPI)
+- **Orders** — view placed orders with status tracking, cancel if pending
+- **Guest List** — add/edit/delete guests for events, mark attendance
+- **Vendor Requests** — request specific items from vendors
+
+### Vendor Side
+- **Dashboard** — overview with stats
+- **Products** — add, edit, delete items (name, price, stock, category, description)
+- **Orders** — view customer orders, update status step by step
+- **Requests** — see product requests from users, mark as reviewed
+
+### Admin Side
+- **Dashboard** — system overview
+- **Users** — view all registered users
+- **Vendors** — approve or block vendor accounts
+- **Products** — view all listed items across vendors
+- **Orders** — view all orders in the system
+- **Requests** — view all product requests
+- **Maintenance** — manage memberships (add/update plans for users and vendors)
+
+---
+
+## How Auth Works
+
+1. User logs in → server verifies password hash → creates JWT → sets `auth_token` cookie
+2. Middleware reads the cookie on every request and checks the role
+3. If no token or wrong role → redirected to login
+4. Admin, vendor, user routes are protected separately
+
+---
+
+## Order Flow
+
+```
+User places order → status: pending
+Vendor accepts → status: received
+Vendor prepares → status: ready_for_shipping
+Vendor ships → status: out_for_delivery
+Vendor delivers → status: completed
+```
+
+User can cancel only when status is `pending`.
+
+---
+
+## Currency
+
+All prices are in ₹ (Indian Rupees).
+
+---
+
+## Build for Production
+
+```bash
+npm run build
+npm start
+```

@@ -165,16 +165,16 @@ export default function MembershipsPage() {
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Select Member</label>
                             <select
-                                className="w-full rounded-md border-2 border-blue-300 bg-blue-50 px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+                                className="w-full rounded-md border-2 border-blue-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-blue-500"
                                 value={selectedMemberId}
                                 onChange={(e) => setSelectedMemberId(e.target.value)}
                                 required
                             >
-                                <option value="" disabled>
+                                <option value="" disabled className="text-gray-500">
                                     {filteredMembers.length === 0 ? 'No members available' : 'Choose a member'}
                                 </option>
                                 {filteredMembers.map((m) => (
-                                    <option key={m.id} value={m.id}>{`${m.name} (${m.email})`}</option>
+                                    <option key={m.id} value={m.id} className="text-gray-800">{`${m.name} (${m.email})`}</option>
                                 ))}
                             </select>
                         </div>
